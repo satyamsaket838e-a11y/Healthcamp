@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand palette ──────────────────────────────────────── */
+  --color-primary:   #4a9e8a;   /* sage teal            */
+  --color-secondary: #6e97c8;   /* muted cornflower     */
+  --color-accent:    #c9956c;   /* warm terracotta      */
+
+  /* ── Surfaces (NO pure white) ───────────────────────────── */
+  --color-bg:        #eeeae2;   /* warm sand — page bg  */
+  --color-surface:   #f5f1e8;   /* parchment — card bg  */
+  --color-surface2:  #efe9de;   /* slightly deeper card */
+  --color-border:    #ddd8ce;   /* warm divider line    */
+  --color-light:     #eeeae2;   /* alias for bg         */
+  --color-muted:     #e5e0d6;   /* hover / pill bg      */
+
+  /* ── Text ───────────────────────────────────────────────── */
+  --color-dark:      #2e3440;   /* Nordic charcoal      */
+  --color-subtle:    #7a7669;   /* warm medium grey     */
+  --color-faint:     #a49e93;   /* placeholder / meta   */
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-dark);
+  font-family: var(--font-sans);
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Navigation glass ───────────────────────────────────────── */
+.glass-nav {
+  background: rgba(238, 234, 226, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+}
+
+/* ── Modal backdrop glass ───────────────────────────────────── */
+.glass {
+  background: rgba(245, 241, 232, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+}
+
+/* ── Cards ───────────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+  transform: translateY(-2px);
+}
+
+.card-deep {
+  background: var(--color-surface2);
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+}
+
+/* ── Pills / Badges ─────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.pill-green {
+  background: #d4ede6;
+  color: #1e6652;
+  border: 1px solid #b5ddd2;
+}
+.pill-blue {
+  background: #d9e8f5;
+  color: #1e4a7a;
+  border: 1px solid #bcd4ec;
+}
+.pill-amber {
+  background: #faebd0;
+  color: #7a4a0a;
+  border: 1px solid #e8d0a5;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #4a9e8a 0%, #3a8a78 100%);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(74,158,138,0.28);
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover {
+  opacity: 0.91;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(74,158,138,0.38);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  background: var(--color-muted);
+  color: var(--color-dark);
+  padding: 0.65rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.btn-ghost:hover {
+  background: var(--color-border);
+}
+
+/* ── Inputs ──────────────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: var(--color-muted);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  font-size: 0.93rem;
+  color: var(--color-dark);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  font-family: inherit;
+}
+.input-field::placeholder {
+  color: var(--color-faint);
+}
+.input-field:focus {
+  border-color: #4a9e8a;
+  box-shadow: 0 0 0 3px rgba(74,158,138,0.14);
+  background: var(--color-surface);
+}
+
+.input-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+  margin-bottom: 0.35rem;
+}
+
+/* ── Typography helpers ──────────────────────────────────────── */
+.section-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-dark);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 0.93rem;
+  color: var(--color-subtle);
+  line-height: 1.6;
+}
+
+/* ── Leaflet ─────────────────────────────────────────────────── */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-subtle); }
+
+/* ── Loading skeleton pulse ──────────────────────────────────── */
+@keyframes skeleton-pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+.skeleton { animation: skeleton-pulse 1.6s ease-in-out infinite; background: var(--color-muted); border-radius: 8px; }
